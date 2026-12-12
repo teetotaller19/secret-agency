@@ -1,0 +1,23 @@
+# Виртуальное окружение
+.venv/
+
+# Кеш Python
+__pycache__/
+*.py[cod]
+
+# Настройки PyCharm
+.idea/
+
+# Кеш Ruff
+.ruff_cache/
+
+# Переменные окружения
+.env
+
+# Локальные данные Flask
+instance/
+
+# Файлы базы данных SQLite
+*.db
+*.sqlite
+*.sqlite3
