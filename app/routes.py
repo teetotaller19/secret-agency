@@ -1,6 +1,7 @@
+import random
 import re
 
-from flask import Blueprint, redirect, render_template, request, url_for
+from flask import Blueprint, jsonify, redirect, render_template, request, url_for
 
 from app.extensions import db
 from app.models import Agent
@@ -42,16 +43,74 @@ def validate_agent_data(codename, phone, email, access_level):
     return None
 
 
+# Генерация случайного кодового имени агента
+def generate_codename():
+    adjectives = [
+        'Black',
+        'Crimson',
+        'Dark',
+        'Frozen',
+        'Ghostly',
+        'Golden',
+        'Hidden',
+        'Phantom',
+        'Silent',         
+        'Silver',
+    ]
+    nouns = [
+        'Cobra',
+        'Falcon',
+        'Hawk',
+        'Lynx',
+        'Panther',
+        'Raven',
+        'Scorpion',
+        'Tiger',
+        'Viper',
+        'Wolf',
+    ]
+
+    return f"{random.choice(adjectives)} {random.choice(nouns)}"
+
+
 # Главная страница агентства
 @main.route("/")
 def index():
-    # Получение всех агентов из базы данных
-    agents = db.session.scalars(db.select(Agent)).all()
+    # Получение и нормализация поискового запроса
+    search = request.args.get("search", "").strip()
+    # Получение уровня доступа из параметров запроса
+    access_level = request.args.get("access_level", type=int)
+
+    # Нормализация недопустимого уровня доступа
+    if access_level not in range(1, 6):
+        access_level = None
+
+    # Формирование базового запроса на получение агентов
+    query = db.select(Agent)
+
+    # Фильтрация агентов по кодовому имени
+    if search:
+        query = query.where(Agent.codename.ilike(f"%{search}%"))
+
+    # Фильтрация агентов по уровню доступа
+    if access_level is not None:
+        query = query.where(Agent.access_level == access_level)
+
+    # Выполнение сформированного запроса к базе данных
+    agents = db.session.scalars(query).all()
 
     return render_template(
         "index.html",
-        agents=agents
+        agents=agents,
+        search=search,
+        access_level=access_level,
     )
+
+
+# Получение случайного кодового имени агента
+@main.route("/generate-codename")
+def generate_codename_api():
+    return jsonify({"codename": generate_codename()})
 
 
 # Отображение и обработка формы добавления агента
