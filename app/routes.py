@@ -1,9 +1,160 @@
-from flask import Blueprint
+import re
+
+from flask import Blueprint, redirect, render_template, request, url_for
+
+from app.extensions import db
+from app.models import Agent
 
 # Создание Blueprint для основных маршрутов приложения
 main = Blueprint("main", __name__)
 
+
+# Получение и нормализация данных формы агента
+def get_agent_form_data():
+    return {
+        "codename": request.form.get("codename", "").strip(),
+        "phone": request.form.get("phone", "").strip(),
+        "email": request.form.get("email", "").strip(),
+        "access_level": request.form.get("access_level", "").strip()
+    }
+
+
+# Серверная валидация данных агента
+def validate_agent_data(codename, phone, email, access_level):
+    # Проверка заполненности обязательных полей
+    if not codename or not phone or not email or not access_level:
+        return "All fields are required."
+
+    # Проверка допустимой длины полей
+    if len(codename) > 100 or len(phone) > 16 or len(email) > 100:
+        return "Maximum field length exceeded."
+
+    # Проверка формата электронной почты
+    email_pattern = r"[^@\s]+@[^@\s]+\.[^@\s]+"
+
+    if not re.fullmatch(email_pattern, email):
+        return "Invalid email address."
+
+    # Проверка допустимого уровня доступа
+    if access_level not in ["1", "2", "3", "4", "5"]:
+        return "Invalid access level."
+
+    return None
+
+
 # Главная страница агентства
 @main.route("/")
 def index():
-    return "Welcome to Black Veil Agency!"
+    # Получение всех агентов из базы данных
+    agents = db.session.scalars(db.select(Agent)).all()
+
+    return render_template(
+        "index.html",
+        agents=agents
+    )
+
+
+# Отображение и обработка формы добавления агента
+@main.route("/add", methods=["GET", "POST"])
+def add_agent():
+    # Обработка POST-запроса
+    if request.method == "POST":
+        # Получение данных формы
+        data = get_agent_form_data()
+
+        # Серверная валидация данных агента
+        error = validate_agent_data(**data)
+
+        # Отображение формы с сообщением об ошибке валидации
+        if error:
+            return render_template(
+                "add.html",
+                error=error,
+                **data
+            ), 400
+
+        # Создание объекта нового агента
+        # noinspection PyArgumentList
+        new_agent = Agent(
+            codename=data["codename"],
+            phone=data["phone"],
+            email=data["email"],
+            access_level=int(data["access_level"]),
+        )
+        # Добавление нового агента в сессию базы данных
+        db.session.add(new_agent)
+        # Сохранение изменений в базе данных
+        db.session.commit()
+        # Перенаправление на главную страницу после успешного сохранения агента
+        return redirect(url_for("main.index"))
+
+    # Отображение формы добавления агента
+    return render_template("add.html")
+
+
+# Отображение индивидуального досье агента
+@main.route("/agent/<int:agent_id>")
+def agent_detail(agent_id):
+    # Получение агента из базы данных по идентификатору
+    agent = db.get_or_404(Agent, agent_id)
+
+    # Отображение индивидуального досье
+    return render_template("agent_detail.html", agent=agent)
+
+
+# Отображение и обработка формы редактирования агента
+@main.route("/edit/<int:agent_id>", methods=["GET", "POST"])
+def edit_agent(agent_id):
+    # Получение агента из базы данных по идентификатору
+    agent = db.get_or_404(Agent, agent_id)
+
+    # Обработка POST-запроса
+    if request.method == "POST":
+        # Получение данных формы
+        data = get_agent_form_data()
+
+        # Серверная валидация данных агента
+        error = validate_agent_data(**data)
+
+        # Отображение формы с сообщением об ошибке валидации
+        if error:
+            return render_template(
+                "edit.html",
+                agent=agent,
+                error=error,
+                **data
+            ), 400
+
+        # Обновление данных существующего агента
+        agent.codename = data["codename"]
+        agent.phone = data["phone"]
+        agent.email = data["email"]
+        agent.access_level = int(data["access_level"])
+        # Сохранение изменений в базе данных
+        db.session.commit()
+        # Перенаправление в индивидуальное досье после сохранения
+        return redirect(url_for("main.agent_detail", agent_id=agent.id))
+
+    # Отображение формы редактирования агента
+    return render_template(
+        "edit.html",
+        agent=agent,
+        codename=agent.codename,
+        phone=agent.phone,
+        email=agent.email,
+        access_level=str(agent.access_level),
+    )
+
+
+# Удаление агента
+@main.route("/delete/<int:agent_id>", methods=["POST"])
+def delete_agent(agent_id):
+    # Получение агента из базы данных по идентификатору
+    agent = db.get_or_404(Agent, agent_id)
+    # Удаление агента из базы данных
+    db.session.delete(agent)
+    # Сохранение изменений в базе данных
+    db.session.commit()
+
+    # Перенаправление на главную страницу после удаления
+    return redirect(url_for("main.index"))

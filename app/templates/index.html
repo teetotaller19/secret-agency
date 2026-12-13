@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Agents List — Black Veil Agency{% endblock %}
+
+{% block content %}
+
+    <!-- Заголовок списка и ссылка на добавление агента -->
+    <div class="d-flex justify-content-between align-items-center mb-3 gap-3">
+        <h2>Agents List</h2>
+        <a href="{{ url_for('main.add_agent') }}" class="btn btn-primary">Add Agent</a>
+    </div>
+
+    {% if agents %}
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Codename</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Access Level</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Отображение списка агентов -->
+                {% for agent in agents %}
+                    <tr>
+                        <td>{{ agent.id }}</td>
+                        <td>
+                            <!-- Ссылка на индивидуальное досье агента -->
+                            <a href="{{ url_for('main.agent_detail', agent_id=agent.id) }}">
+                                {{ agent.codename }}
+                            </a>
+                        </td>
+                        <td>{{ agent.phone }}</td>
+                        <td>{{ agent.email }}</td>
+                        <td>{{ agent.access_level }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <!-- Сообщение об отсутствии агентов -->
+        <p class="text-center text-muted">No agents found.</p>
+    {% endif %}
+{% endblock %}

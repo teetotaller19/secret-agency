@@ -1,7 +1,6 @@
 from flask import Flask
 
 from app.extensions import db
-from app.models import Agent  # noqa: F401
 from app.routes import main
 
 

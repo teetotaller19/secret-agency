@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Add Agent — Black Veil Agency{% endblock %}
+
+{% block content %}
+    <h2>Add Agent</h2>
+
+    <!-- Отображение сообщения об ошибке валидации -->
+    {% if error %}
+        <p class="alert alert-danger" role="alert">{{ error }}</p>
+    {% endif %}
+
+    <!-- Форма добавления нового агента -->
+    <form action="{{ url_for('main.add_agent') }}" method="POST">
+
+        <!-- Поле кодового имени -->
+        <div class="mb-3">
+            <label for="codename" class="form-label">Codename</label>
+            <input
+                type="text"
+                class="form-control"
+                id="codename"
+                name="codename"
+                maxlength="100"
+                value="{{ codename }}"
+                required
+            >
+        </div>
+
+        <!-- Поле телефонного номера -->
+        <div class="mb-3">
+            <label for="phone" class="form-label">Phone</label>
+            <input
+                type="tel"
+                class="form-control"
+                id="phone"
+                name="phone"
+                maxlength="16"
+                value="{{ phone }}"
+                required
+            >
+        </div>
+
+        <!-- Поле электронной почты -->
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input
+                type="email"
+                class="form-control"
+                id="email"
+                name="email"
+                maxlength="100"
+                value="{{ email }}"
+                required
+            >
+        </div>
+
+        <!-- Поле уровня доступа с восстановлением выбранного значения -->
+        <div class="mb-3">
+            <label for="access_level" class="form-label">Access Level</label>
+            <select
+                class="form-select"
+                id="access_level"
+                name="access_level"
+                required
+            >
+                <option value="" disabled
+                    {% if access_level not in ["1", "2", "3", "4", "5"] %}selected{% endif %}>
+                    Select access level
+                </option>
+                <option value="1" {% if access_level == "1" %}selected{% endif %}>
+                    Level 1
+                </option>
+                <option value="2" {% if access_level == "2" %}selected{% endif %}>
+                    Level 2
+                </option>
+                <option value="3" {% if access_level == "3" %}selected{% endif %}>
+                    Level 3
+                </option>
+                <option value="4" {% if access_level == "4" %}selected{% endif %}>
+                    Level 4
+                </option>
+                <option value="5" {% if access_level == "5" %}selected{% endif %}>
+                    Level 5
+                </option>
+            </select>
+        </div>
+
+        <!-- Кнопка отправки формы и отмена отправки со ссылкой на главную страницу -->
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Add Agent</button>
+            <a href="{{ url_for('main.index') }}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+{% endblock %}
