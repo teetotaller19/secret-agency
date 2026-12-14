@@ -1,17 +1,11 @@
 {% extends "base.html" %}
 
+{# Импорт макроса цветовой метки уровня доступа #}
+{% from "_macros.html" import access_level_badge %}
+
 {% block title %}Agent Dossier — Black Veil Agency{% endblock %}
 
 {% block content %}
-    <!-- Соответствие уровней доступа цветам Bootstrap -->
-    {% set access_level_colors = {
-        1: "secondary",
-        2: "info",
-        3: "primary",
-        4: "warning",
-        5: "danger"
-    } %}
-
     <!-- Адаптивный контейнер индивидуального досье -->
     <div class="row justify-content-center">
         <div class="col-12 col-md-10 col-lg-8 col-xl-6">
@@ -28,9 +22,8 @@
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
                         <h2 class="mb-0 text-break">{{ agent.codename }}</h2>
 
-                        <span class="badge text-bg-{{ access_level_colors[agent.access_level] }}">
-                            Level {{ agent.access_level }}
-                        </span>
+                        {# Цветовая метка уровня доступа #}
+                        {{ access_level_badge(agent.access_level) }}
                     </div>
 
                     <p class="text-body-secondary small mt-2 mb-0">

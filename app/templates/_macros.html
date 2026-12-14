@@ -1,0 +1,17 @@
+{# Формирование цветовой метки уровня доступа агента #}
+{% macro access_level_badge(level) %}
+
+    {# Соответствие уровней доступа цветам Bootstrap #}
+    {% set access_level_colors = {
+        1: "secondary",
+        2: "info",
+        3: "primary",
+        4: "warning",
+        5: "danger"
+    } %}
+
+    {# Отображение цветовой метки уровня доступа #}
+    <span class="badge text-bg-{{ access_level_colors[level] }}">
+        Level {{ level }}
+    </span>
+{% endmacro %}
