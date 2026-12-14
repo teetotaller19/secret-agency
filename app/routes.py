@@ -30,6 +30,10 @@ def validate_agent_data(codename, phone, email, access_level):
     if len(codename) > 100 or len(phone) > 16 or len(email) > 100:
         return "Maximum field length exceeded."
 
+    # Проверка формата телефонного номера
+    if not re.fullmatch(r"\+?[0-9]+", phone):
+        return "Invalid phone number."
+
     # Проверка формата электронной почты
     email_pattern = r"[^@\s]+@[^@\s]+\.[^@\s]+"
 

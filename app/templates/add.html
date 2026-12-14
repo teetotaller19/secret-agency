@@ -3,103 +3,134 @@
 {% block title %}Add Agent — Black Veil Agency{% endblock %}
 
 {% block content %}
-    <h2>Add Agent</h2>
+    <!-- Адаптивный контейнер формы добавления агента -->
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8 col-xl-6">
 
-    <!-- Отображение сообщения об ошибке валидации -->
-    {% if error %}
-        <p class="alert alert-danger" role="alert">{{ error }}</p>
-    {% endif %}
+            <!-- Карточка добавления агента -->
+            <div class="card">
+                <div class="card-body p-3 p-sm-4">
 
-    <!-- Форма добавления нового агента -->
-    <form action="{{ url_for('main.add_agent') }}" method="POST">
+                    <!-- Заголовок и описание формы -->
+                    <h2 class="mb-1">Add Agent</h2>
+                    <p class="text-body-secondary mb-4">
+                        Register a new operative
+                    </p>
 
-        <!-- Поле кодового имени -->
-        <div class="mb-3">
-            <label for="codename" class="form-label">Codename</label>
-            <input
-                type="text"
-                class="form-control"
-                id="codename"
-                name="codename"
-                maxlength="100"
-                value="{{ codename }}"
-                required
-            >
+                    <!-- Отображение сообщения об ошибке валидации -->
+                    {% if error %}
+                        <p class="alert alert-danger" role="alert">{{ error }}</p>
+                    {% endif %}
 
-            <!-- Кнопка генерации случайного кодового имени -->
-            <button
-                type="button"
-                id="generateCodenameBtn"
-                data-url="{{ url_for('main.generate_codename_api') }}"
-            >
-                Generate Codename
-            </button>
+                    <!-- Форма добавления нового агента -->
+                    <form action="{{ url_for('main.add_agent') }}" method="POST">
+
+                        <!-- Поле кодового имени -->
+                        <div class="mb-3">
+                            <label for="codename" class="form-label">Codename</label>
+
+                            <div class="row g-2">
+
+                                <div class="col-12 col-sm">
+                                    <input
+                                    type="text"
+                                    class="form-control"
+                                    id="codename"
+                                    name="codename"
+                                    maxlength="100"
+                                    value="{{ codename }}"
+                                    required
+                                >
+                                </div>
+
+                                <!-- Кнопка генерации случайного кодового имени -->
+                                <div class="col-12 col-sm-auto d-grid">
+                                    <button
+                                        type="button"
+                                        class="btn btn-outline-light"
+                                        id="generateCodenameBtn"
+                                        data-url="{{ url_for('main.generate_codename_api') }}"
+                                    >
+                                        Generate Codename
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Поле телефонного номера -->
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Phone</label>
+                            <input
+                                type="tel"
+                                class="form-control"
+                                id="phone"
+                                name="phone"
+                                maxlength="16"
+                                value="{{ phone }}"
+                                required
+                            >
+                        </div>
+
+                        <!-- Поле электронной почты -->
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input
+                                type="email"
+                                class="form-control"
+                                id="email"
+                                name="email"
+                                maxlength="100"
+                                value="{{ email }}"
+                                required
+                            >
+                        </div>
+
+                        <!-- Поле уровня доступа с восстановлением выбранного значения -->
+                        <div class="mb-3">
+                            <label for="access_level" class="form-label">Access Level</label>
+                            <select
+                                class="form-select"
+                                id="access_level"
+                                name="access_level"
+                                required
+                            >
+                                <option value="" disabled
+                                    {% if access_level not in ["1", "2", "3", "4", "5"] %}selected{% endif %}>
+                                    Select access level
+                                </option>
+                                <option value="1" {% if access_level == "1" %}selected{% endif %}>
+                                    Level 1
+                                </option>
+                                <option value="2" {% if access_level == "2" %}selected{% endif %}>
+                                    Level 2
+                                </option>
+                                <option value="3" {% if access_level == "3" %}selected{% endif %}>
+                                    Level 3
+                                </option>
+                                <option value="4" {% if access_level == "4" %}selected{% endif %}>
+                                    Level 4
+                                </option>
+                                <option value="5" {% if access_level == "5" %}selected{% endif %}>
+                                    Level 5
+                                </option>
+                            </select>
+                        </div>
+
+                        <!-- Кнопки сохранения агента и отмены -->
+                        <div class="d-flex flex-wrap gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary">
+                                Add Agent
+                            </button>
+
+                            <a href="{{ url_for('main.index') }}" class="btn btn-outline-light">
+                                Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
-
-        <!-- Поле телефонного номера -->
-        <div class="mb-3">
-            <label for="phone" class="form-label">Phone</label>
-            <input
-                type="tel"
-                class="form-control"
-                id="phone"
-                name="phone"
-                maxlength="16"
-                value="{{ phone }}"
-                required
-            >
-        </div>
-
-        <!-- Поле электронной почты -->
-        <div class="mb-3">
-            <label for="email" class="form-label">Email</label>
-            <input
-                type="email"
-                class="form-control"
-                id="email"
-                name="email"
-                maxlength="100"
-                value="{{ email }}"
-                required
-            >
-        </div>
-
-        <!-- Поле уровня доступа с восстановлением выбранного значения -->
-        <div class="mb-3">
-            <label for="access_level" class="form-label">Access Level</label>
-            <select
-                class="form-select"
-                id="access_level"
-                name="access_level"
-                required
-            >
-                <option value="" disabled
-                    {% if access_level not in ["1", "2", "3", "4", "5"] %}selected{% endif %}>
-                    Select access level
-                </option>
-                <option value="1" {% if access_level == "1" %}selected{% endif %}>
-                    Level 1
-                </option>
-                <option value="2" {% if access_level == "2" %}selected{% endif %}>
-                    Level 2
-                </option>
-                <option value="3" {% if access_level == "3" %}selected{% endif %}>
-                    Level 3
-                </option>
-                <option value="4" {% if access_level == "4" %}selected{% endif %}>
-                    Level 4
-                </option>
-                <option value="5" {% if access_level == "5" %}selected{% endif %}>
-                    Level 5
-                </option>
-            </select>
-        </div>
-
-        <!-- Кнопка отправки формы и отмена отправки со ссылкой на главную страницу -->
-        <div class="d-flex gap-2">
-            <button type="submit" class="btn btn-primary">Add Agent</button>
-            <a href="{{ url_for('main.index') }}" class="btn btn-secondary">Cancel</a>
-        </div>
-    </form>
+    </div>
     <script src="{{ url_for('static', filename='js/generate_codename.js') }}"></script>
 {% endblock %}

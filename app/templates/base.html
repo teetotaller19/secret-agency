@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,21 +13,28 @@
         crossorigin="anonymous"
     >
 </head>
-<body>
+<body class="d-flex flex-column min-vh-100">
     <!-- Шапка -->
-    <header>
-        <h1>Black Veil Agency</h1>
+    <header class="navbar bg-body-tertiary border-bottom py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{{ url_for('main.index') }}">
+                Black Veil Agency
+            </a>
+            <span class="badge text-bg-danger">Classified</span>
+        </div>
     </header>
 
     <!-- Основное содержимое -->
-    <main>
+    <main class="container flex-grow-1 py-4">
         {% block content %}
         {% endblock %}
     </main>
 
     <!-- Подвал -->
-    <footer>
-        <p>Black Veil Agency — Classified Information</p>
+    <footer class="bg-body-tertiary border-top py-3">
+        <div class="container text-center text-body-secondary">
+            <small>Black Veil Agency — Classified Information</small>
+        </div>
     </footer>
 
     <!-- Подключение JS-компонентов Bootstrap -->
