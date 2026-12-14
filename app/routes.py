@@ -16,7 +16,7 @@ def get_agent_form_data():
         "codename": request.form.get("codename", "").strip(),
         "phone": request.form.get("phone", "").strip(),
         "email": request.form.get("email", "").strip(),
-        "access_level": request.form.get("access_level", "").strip()
+        "access_level": request.form.get("access_level", "").strip(),
     }
 
 
@@ -50,28 +50,28 @@ def validate_agent_data(codename, phone, email, access_level):
 # Генерация случайного кодового имени агента
 def generate_codename():
     adjectives = [
-        'Black',
-        'Crimson',
-        'Dark',
-        'Frozen',
-        'Ghostly',
-        'Golden',
-        'Hidden',
-        'Phantom',
-        'Silent',         
-        'Silver',
+        "Black",
+        "Crimson",
+        "Dark",
+        "Frozen",
+        "Ghostly",
+        "Golden",
+        "Hidden",
+        "Phantom",
+        "Silent",
+        "Silver",
     ]
     nouns = [
-        'Cobra',
-        'Falcon',
-        'Hawk',
-        'Lynx',
-        'Panther',
-        'Raven',
-        'Scorpion',
-        'Tiger',
-        'Viper',
-        'Wolf',
+        "Cobra",
+        "Falcon",
+        "Hawk",
+        "Lynx",
+        "Panther",
+        "Raven",
+        "Scorpion",
+        "Tiger",
+        "Viper",
+        "Wolf",
     ]
 
     return f"{random.choice(adjectives)} {random.choice(nouns)}"
@@ -130,11 +130,7 @@ def add_agent():
 
         # Отображение формы с сообщением об ошибке валидации
         if error:
-            return render_template(
-                "add.html",
-                error=error,
-                **data
-            ), 400
+            return render_template("add.html", error=error, **data), 400
 
         # Создание объекта нового агента
         # noinspection PyArgumentList
@@ -181,12 +177,7 @@ def edit_agent(agent_id):
 
         # Отображение формы с сообщением об ошибке валидации
         if error:
-            return render_template(
-                "edit.html",
-                agent=agent,
-                error=error,
-                **data
-            ), 400
+            return render_template("edit.html", agent=agent, error=error, **data), 400
 
         # Обновление данных существующего агента
         agent.codename = data["codename"]

@@ -1,4 +1,4 @@
-// Получение элементов формы добавления агента
+// Получение элементов формы добавления или редактирования агента
 const generateCodenameBtn = document.getElementById("generateCodenameBtn");
 const codenameInput = document.getElementById("codename");
 
