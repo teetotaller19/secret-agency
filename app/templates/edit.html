@@ -25,18 +25,35 @@
                     <!-- Форма редактирования данных агента -->
                     <form action="{{ url_for('main.edit_agent', agent_id=agent.id) }}" method="POST">
 
-                        <!-- Поле кодового имени -->
+                        <!-- Поле кодового имени и кнопка генерации -->
                         <div class="mb-3">
                             <label for="codename" class="form-label">Codename</label>
-                            <input
-                                type="text"
-                                class="form-control"
-                                id="codename"
-                                name="codename"
-                                maxlength="100"
-                                value="{{ codename }}"
-                                required
-                            >
+
+                            <div class="row g-2">
+                                <div class="col-12 col-sm">
+                                    <input
+                                        type="text"
+                                        class="form-control"
+                                        id="codename"
+                                        name="codename"
+                                        maxlength="100"
+                                        value="{{ codename }}"
+                                        required
+                                    >
+                                </div>
+
+                                <!-- Кнопка генерации случайного кодового имени -->
+                                <div class="col-12 col-sm-auto d-grid">
+                                    <button
+                                        type="button"
+                                        class="btn btn-outline-light"
+                                        id="generateCodenameBtn"
+                                        data-url="{{ url_for('main.generate_codename_api') }}"
+                                    >
+                                        Generate Codename
+                                    </button>
+                                </div>
+                            </div>
                         </div>
 
                         <!-- Поле телефонного номера -->
@@ -115,4 +132,6 @@
             </div>
         </div>
     </div>
+    <!-- Подключение генератора кодовых имен -->
+    <script src="{{ url_for('static', filename='js/generate_codename.js') }}"></script>
 {% endblock %}
